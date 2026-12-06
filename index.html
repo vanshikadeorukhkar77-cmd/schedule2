@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setlist – my week, as a record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Setlist</h1>
+      <p id="dateline"></p>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="exportBtn">Export</button>
+      <label class="btn ghost">Import<input type="file" id="importFile" accept=".json" hidden></label>
+      <button class="btn primary" id="addBtn">+ New track</button>
+    </div>
+  </header>
+
+  <section class="deck" aria-live="polite">
+    <div class="vinyl-wrap"><div class="vinyl" id="vinyl"><span id="vinylLabel"></span></div><div class="arm"></div></div>
+    <div class="np">
+      <p class="np-state" id="npState">Now playing</p>
+      <h2 id="npTitle">Intermission</h2>
+      <p class="np-meta" id="npMeta"></p>
+      <div class="bar"><i id="npBar"></i></div>
+      <div class="np-time"><span id="npElapsed">0:00</span><span id="npLeft"></span></div>
+    </div>
+    <canvas id="eq" width="420" height="140" aria-hidden="true"></canvas>
+  </section>
+
+  <div class="grid">
+    <section class="panel tracklist">
+      <div class="weeknav"><button class="icon" id="prevW" aria-label="Previous week">‹</button><span id="weekLabel"></span><button class="icon" id="nextW" aria-label="Next week">›</button><button class="btn ghost sm" id="todayB">Today</button><button class="btn ghost sm" id="monthB">Month view</button></div>
+      <div id="month" class="month" hidden></div>
+      <div id="weekView">
+      <nav class="days" id="days" aria-label="Day of week"></nav>
+      <div class="curve-head"><h3 id="dayTitle">Tracklist</h3><span id="dayStats"></span></div>
+      <svg id="curve" viewBox="0 0 600 60" preserveAspectRatio="none" aria-label="Energy across the day"></svg>
+      <ol id="list" class="list"></ol>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>Week mix</h3>
+        <div id="mix"></div>
+      </section>
+
+      <section class="panel metro">
+        <h3>Metronome</h3>
+        <div class="metro-row">
+          <div class="ring" id="ring"><b id="metroTime">25:00</b></div>
+          <div class="metro-btns">
+            <button class="btn primary" id="metroGo">Start</button>
+            <button class="btn ghost" id="metroMode">Focus 25</button>
+          </div>
+        </div>
+        <div class="ticks" id="ticks"><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <section class="panel">
+        <h3>Backstage</h3>
+        <form id="todoForm" class="todo-add"><input id="todoIn" placeholder="Add a to-do" autocomplete="off"><button class="btn ghost">Add</button></form>
+        <ul id="todos" class="todos"></ul>
+      </section>
+
+      <section class="panel">
+        <h3>Today's vibe</h3>
+        <div class="moods" id="moods"></div>
+        <textarea id="note" rows="3" placeholder="Liner notes for today…"></textarea>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h3 id="dlgTitle">New track</h3>
+    <label>Title<input id="fTitle" required maxlength="60" placeholder="Chemistry lecture"></label>
+    <div class="two">
+      <label>Starts<input id="fStart" type="time" required value="09:00"></label>
+      <label>Ends<input id="fEnd" type="time" required value="10:00"></label>
+    </div>
+    <fieldset><legend>Repeats on</legend><div id="fDays" class="chips"></div></fieldset>
+    <fieldset><legend>Genre</legend><div id="fGenres" class="chips"></div></fieldset>
+    <label>One-time date <small>(leave empty to repeat weekly)</small><input id="fDate" type="date"></label>
+    <label>Location<input id="fPlace" maxlength="50" placeholder="Room 204, Zoom, gym…"></label>
+    <label>Energy needed <output id="fEnOut">3</output>/5<input id="fEnergy" type="range" min="1" max="5" value="3"></label>
+    <label>Notes<textarea id="fNotes" rows="2" placeholder="Bring laptop, submit form…"></textarea></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn danger" id="fDelete" hidden>Delete</button>
+      <span></span>
+      <button type="button" class="btn ghost" id="fCancel">Cancel</button>
+      <button class="btn primary" id="fSave">Save track</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+<script src="calendar.js"></script>
+<script src="spotify.js"></script>
+</body>
+</html>

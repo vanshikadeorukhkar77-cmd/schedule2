@@ -1,0 +1,37 @@
+/* Animated theme colours: Spotify album art recolours the whole page */
+@property --violet{syntax:'<color>';inherits:true;initial-value:#8a63ff}
+@property --pink{syntax:'<color>';inherits:true;initial-value:#ff4fa3}
+@property --cyan{syntax:'<color>';inherits:true;initial-value:#2de2e6}
+:root{transition:--violet 1.4s,--pink 1.4s,--cyan 1.4s}
+body{background:color-mix(in srgb,var(--violet) 7%,#0b0913)}
+.deck{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--violet) 38%,#0b0913) 0%,var(--panel) 58%);box-shadow:0 30px 80px -30px color-mix(in srgb,var(--violet) 55%,transparent)}
+.vinyl span::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--art,none) center/cover;opacity:var(--art-on,0);transition:opacity .6s}
+.btn.sm{padding:6px 12px;font-size:.88rem}
+.sound{display:inline-block;margin-top:12px;color:var(--cyan);font-weight:500;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* week + month navigation */
+.weeknav{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+#weekLabel{font-weight:600;min-width:150px;text-align:center}
+.weeknav .btn:first-of-type{margin-left:auto}
+.m-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.m-head h3{margin:0}
+.m-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.m-dow{color:var(--dim);font-weight:500;font-size:.85rem;text-align:center}
+.m-cell{aspect-ratio:1/1;min-height:52px;background:var(--panel2);border:1px solid transparent;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px;position:relative}
+.m-cell:hover{border-color:var(--violet)}
+.m-cell.out{opacity:.35}.m-cell.now{border-color:var(--pink);box-shadow:0 0 18px -6px var(--pink)}
+.m-dots{display:flex;gap:3px;height:6px}.m-dots u{width:6px;height:6px;border-radius:50%}
+.m-cell small{position:absolute;top:4px;right:6px;color:var(--dim);font-size:.7rem}
+
+/* spotify panel */
+.sp-help{color:var(--dim);font-size:.92rem;margin-bottom:10px}
+.sp-steps{color:var(--dim);font-size:.88rem;padding-left:18px;display:grid;gap:6px;margin-bottom:12px}
+.sp-steps a{color:var(--cyan)}.sp-steps code{display:block;margin-top:4px;padding:6px 8px;background:var(--panel2);border-radius:8px;color:var(--text);word-break:break-all;user-select:all}
+.sp-now{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.sp-art{width:84px;height:84px;border-radius:14px;object-fit:cover;box-shadow:0 10px 30px -8px var(--violet)}
+.sp-title{font-weight:600;color:var(--text);text-decoration:none;display:block}.sp-title:hover{text-decoration:underline}
+.sp-artist{color:var(--dim);font-size:.92rem}.sp-state{color:var(--cyan);font-size:.82rem;margin-top:4px}
+.sp .bar{margin:0 0 12px}
+@media(max-width:560px){.weeknav .btn:first-of-type{margin-left:0}}
+
+.sp-ctl{display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:12px}
+.sp-ctl .big{width:46px;height:46px;background:var(--violet);border:0;color:#0b0913;font-size:1.1rem}
